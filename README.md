@@ -1,49 +1,91 @@
-# Proyek Klasifikasi Gambar: **Prediction Plastic - Paper - Garbage Bag Images**
+# 📸 Proyek Klasifikasi Gambar — *Predicting Plastic, Paper, Garbage Bag Images*
 
-Proyek ini berfokus pada pembangunan model klasifikasi gambar untuk membedakan tiga jenis objek:
+## 🧠 Deskripsi Singkat
 
-- **Garbage Bag**
-- **Paper Bag**
-- **Plastic Bag**
+Proyek ini membangun sebuah **model klasifikasi gambar berbasis deep learning** untuk mengidentifikasi tiga jenis objek utama:
 
-Dengan memanfaatkan pendekatan *transfer learning* menggunakan arsitektur **MobileNetV1**, model ini mampu mengelompokkan gambar dengan tingkat akurasi yang tinggi dan proses inferensi yang efisien.
+* **Plastic Bag**
+* **Paper Bag**
+* **Garbage Bag**
 
----
+Model ini menggunakan pendekatan **transfer learning** dengan arsitektur **MobileNetV1**, sehingga memiliki performa tinggi dan efisiensi komputasi yang baik untuk tugas klasifikasi visual dengan dataset sintetik. [Kaggle][1]
 
-## Tujuan Proyek
+## 🎯 Tujuan Proyek
 
-Proyek ini dikembangkan untuk mendukung proses otomatisasi identifikasi jenis kantong berbasis visual. Pendekatan ini dapat diterapkan dalam berbagai konteks, seperti:
+Proyek dikembangkan untuk:
 
-- Sistem pemilahan sampah otomatis berbasis kamera.
-- Aplikasi edukasi terkait pengelolaan sampah.
-- Integrasi dalam perangkat IoT untuk *smart waste sorting*.
-- Mendukung penelitian mengenai klasifikasi objek berbasis citra dalam domain lingkungan dan keberlanjutan.
+1. **Mengenali jenis kantong berdasarkan gambar** secara otomatis.
+2. **Mendukung aplikasi pemilahan sampah visual** di sistem smart waste management.
+3. **Menjadi pondasi penelitian dan edukasi** dalam computer vision dan lingkungan.
+4. **Dipakai di perangkat terkendali atau IoT** dengan sumber daya komputasi rendah.
 
-Dengan kemampuan mendeteksi tiga kategori utama, model ini memberikan pondasi yang relevan untuk pengembangan sistem klasifikasi material yang lebih luas.
+## 🛠️ Teknologi & Metodologi
 
----
+### 📌 Arsitektur & Algoritma
 
-## Model & Teknologi yang Digunakan
+* **Model utama:** MobileNetV1 (Transfer Learning)
+* **Framework:** TensorFlow / Keras
+* **Bahasa:** Python
+* **Metode:** Deep Learning → Transfer Learning dengan MobileNetV1
+* **Input:** Gambar RGB ukuran yang sesuai
+* **Output:** Prediksi kelas dari tiga kategori kantong
 
-- **Transfer Learning:** MobileNetV1
-- **Akurasi Training:** 99%
-- **Akurasi Testing:** 96%
-- **Bahasa Pemrograman:** Python
-- **Framework:** TensorFlow / Keras
+Model dipilih karena sifatnya yang **ringan, cepat, dan efisien**, cocok untuk deployment pada perangkat terbatas (mis. edge device / mobile). 
 
-MobileNetV1 dipilih karena sifatnya yang ringan, cepat, dan sangat sesuai untuk proyek klasifikasi gambar pada perangkat komputasi terbatas, tanpa mengorbankan performa.
+### 📊 Performa Model
 
----
+* **Akurasi Training:** 99%
+* **Akurasi Testing:** 96%
+* **Dataset:** *Plastic, Paper & Garbage Bag Synthetic Images Dataset* (📦 ~15.000 gambar) dari Kaggle
+  → Gambar dengan variasi latar belakang, sudut, warna, dll.
+  → Link dataset:
+  [https://www.kaggle.com/datasets/vencerlanz09/plastic-paper-garbage-bag-synthetic-images](https://www.kaggle.com/datasets/vencerlanz09/plastic-paper-garbage-bag-synthetic-images)
 
-## Sumber Dataset
+## 📁 Struktur Folder (Ringkasan)
 
-Dataset yang digunakan berasal dari Kaggle:
+```
+Image-Classification-Predicting-Plastic-Paper-Garbage-Bag-Images/
+│── saved_model/        # Model TensorFlow hasil training
+│── tfjs_model/         # Model versi TensorFlow.js (untuk web)
+│── tflite/             # Model versi TensorFlow Lite (untuk mobile/edge)
+│── Erza_Afrian_Fadillah___Submission_Akhir.ipynb  # Notebook training
+├── README.md
+└── requirements.txt
+```
 
-> Plastic, Paper & Garbage Bag Synthetic Images Dataset
+## 🧩 Instalasi & Setup
 
-Link dataset: [https://www.kaggle.com/datasets/vencerlanz09/plastic-paper-garbage-bag-synthetic-images](https://www.kaggle.com/datasets/vencerlanz09/plastic-paper-garbage-bag-synthetic-images)
+1. **Clone repository**
 
-Dataset ini menyediakan 15.000 gambar sintetik dengan variasi pose, warna, dan latar belakang, sehingga sangat mendukung proses pelatihan model yang lebih robust.
+   ```bash
+   git clone https://github.com/erzafrian/Image-Classification-Predicting-Plastic-Paper-Garbage-Bag-Images.git
+   cd Image-Classification-Predicting-Plastic-Paper-Garbage-Bag-Images
+   ```
+2. **Buat environment & install dependencies**
 
----
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+3. **Jalankan notebook training**
 
+   * Buka `Erza_Afrian_Fadillah___Submission_Akhir.ipynb`
+   * Jalankan sel train & evaluasi model
+
+## 🚀 Cara Penggunaan Model
+
+### 🧪 1. Evaluasi model hasil training
+
+Gunakan model dalam bentuk `saved_model/` untuk prediksi langsung pada gambar baru.
+
+### 🔄 2. Integrasi deploy
+
+* **Web (tfjs_model):** Dapat di-deploy di frontend menggunakan TensorFlow.js
+* **Mobile (tflite):** Bisa digunakan di aplikasi Android/iOS dengan TensorFlow Lite
+
+## 📚 Referensi Dataset
+
+Dataset sintetik yang dipakai menyediakan ragam gambar kantong plastik, kertas, dan sampah yang mendukung pelatihan model klasifikasi dengan performa tinggi. [Kaggle][1]
+
+[1]: https://www.kaggle.com/datasets/vencerlanz09/plastic-paper-garbage-bag-synthetic-images 
